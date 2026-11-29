@@ -52,6 +52,12 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.DEFAULT_PYTHON }}
+      - name: 🧰 Cache pip cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: pip-cache
+        with:
+          path: "~/.cache/pip"
+          key: "${{ runner.os }}-pre-commit-python-${{ env.DEFAULT_PYTHON }}-prek"
       - name: 🚀 Run prek
         run: |
           pip install prek
